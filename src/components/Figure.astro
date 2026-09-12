@@ -23,6 +23,10 @@ const { src } = Astro.props;
 
     & figcaption {
       font-size: 0.8rem;
+
+      :global(p) {
+        margin: 0;
+      }
     }
   }
 </style>

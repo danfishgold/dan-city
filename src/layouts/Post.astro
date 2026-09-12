@@ -1,20 +1,19 @@
 ---
 import Default from "./Default.astro";
-const { title, time } = Astro.props.frontmatter || Astro.props;
+const { title, date, lang } = Astro.props.frontmatter || Astro.props;
 ---
 
-<Default title={title} lang="he">
+<Default title={title} lang={lang}>
   <header>
     <h1>{title}</h1>
-    {time && <time>{time}</time>}
+    {date && <time>{date}</time>}
   </header>
   <main>
     <slot />
   </main>
   <footer>
     <p>
-      באהבה,
-      <a href="/">דן</a>
+      באהבה, <a href="/">דן</a>
     </p>
   </footer>
 </Default>
