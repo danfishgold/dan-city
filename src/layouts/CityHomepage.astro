@@ -6,18 +6,35 @@ import type { Project } from "@/pages/_projects";
 import type { Story } from "@/stories";
 
 type Props = {
-  title: string;
-  subtitle: string;
-  footer: string;
   lang: "en" | "he";
   projects: Project[];
   stories: Story[];
 };
-const { title, subtitle, projects, stories, lang, footer } = Astro.props;
+const { projects, stories, lang } = Astro.props;
+
+type Strings = {
+  title: string;
+  subtitle: string;
+  footer: string;
+};
+
+const hebrewStrings: Strings = {
+  title: "גושי דן",
+  subtitle: "אני אוהב לעשות אתרים קטנים!!!",
+  footer: "באהבה, דן",
+};
+
+const englishStrings: Strings = {
+  title: "Dan City",
+  subtitle: "I love making little websites!!!",
+  footer: "love, Dan",
+};
+
+const strings = lang === "he" ? hebrewStrings : englishStrings;
 ---
 
-<Default title={title} lang={lang}>
-  <CssCityTitle title={title} subtitle={subtitle} />
+<Default title={strings.title} lang={lang}>
+  <CssCityTitle title={strings.title} subtitle={strings.subtitle} />
   <main>
     {
       stories.length > 0 && (
