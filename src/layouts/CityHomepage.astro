@@ -4,6 +4,7 @@ import CssCityTitle from "@/components/CssCityTitle/index.astro";
 import { Image } from "astro:assets";
 import type { Project } from "@/pages/_projects";
 import type { Story } from "@/stories";
+import { getCollection } from "astro:content";
 
 type Props = {
   lang: "en" | "he";
@@ -11,22 +12,29 @@ type Props = {
   stories: Story[];
 };
 const { projects, stories, lang } = Astro.props;
+const posts = await getCollection("posts");
 
 type Strings = {
   title: string;
   subtitle: string;
+  projects: string;
+  posts: string;
   footer: string;
 };
 
 const hebrewStrings: Strings = {
   title: "גושי דן",
   subtitle: "אני אוהב לעשות אתרים קטנים!!!",
+  projects: "פרוייקטים",
+  posts: "פוסטים",
   footer: "באהבה, דן",
 };
 
 const englishStrings: Strings = {
   title: "Dan City",
   subtitle: "I love making little websites!!!",
+  projects: "Projects",
+  posts: "Posts",
   footer: "love, Dan",
 };
 
@@ -57,6 +65,21 @@ const strings = lang === "he" ? hebrewStrings : englishStrings;
         </div>
       )
     }
+    {
+      posts.length > 0 && (
+        <>
+          <h2>{strings.posts}</h2>
+          <ul>
+            {posts.map((post) => (
+              <li>
+                <a href={`/posts/${post.id}`}>{post.data.title}</a>
+              </li>
+            ))}
+          </ul>
+          <h2>{strings.projects}</h2>
+        </>
+      )
+    }
     <div class="blocks">
       {
         projects.map((project) => (
@@ -66,7 +89,7 @@ const strings = lang === "he" ? hebrewStrings : englishStrings;
             data-columns={project.width}
             aria-disabled={!project.url}
           >
-            <h2>{project.title}</h2>
+            <h3>{project.title}</h3>
             <p>{project.description}</p>
           </a>
         ))
@@ -74,7 +97,7 @@ const strings = lang === "he" ? hebrewStrings : englishStrings;
     </div>
   </main>
   <footer>
-    <p>{footer}</p>
+    <p>{strings.footer}</p>
   </footer>
 </Default>
 
@@ -188,7 +211,7 @@ const strings = lang === "he" ? hebrewStrings : englishStrings;
 
       &:hover,
       &:focus-visible {
-        h2 {
+        h3 {
           text-decoration: underline;
         }
       }
@@ -239,7 +262,7 @@ const strings = lang === "he" ? hebrewStrings : englishStrings;
         grid-column: span 5;
       }
 
-      h2 {
+      h3 {
         font-family: var(--title-font);
         margin-bottom: 0;
       }

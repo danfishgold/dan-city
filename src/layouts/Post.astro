@@ -1,9 +1,17 @@
 ---
+import type { ComponentProps } from "astro/types";
 import Default from "./Default.astro";
-const { title, date, lang } = Astro.props.frontmatter || Astro.props;
+const { title, date, lang } = Astro.props;
+
+type Props = {
+  title: string;
+  lang: "he" | "en";
+  date?: Date;
+};
 ---
 
 <Default title={title} lang={lang}>
+  <slot name="head" slot="head" />
   <header>
     <h1>{title}</h1>
     {date && <time>{date}</time>}
