@@ -3,17 +3,11 @@ import { Picture } from "astro:assets";
 import { marked } from "marked";
 import { type Story as Props } from "../stories";
 
-const {
-  title,
-  description,
-  items,
-  aspectRatio: passedAspectRatio,
-} = Astro.props;
+const { title, description, items } = Astro.props;
 const firstImage = items.find((story) => story.type === "image");
-const fallbackAspectRatio = firstImage
+const aspectRatio = firstImage
   ? firstImage.src.width / firstImage.src.height
   : 1;
-const aspectRatio = passedAspectRatio ?? fallbackAspectRatio;
 
 const introMarkdown = `
 # ${title}
@@ -97,8 +91,9 @@ const introAndItems: Props["items"] = [
     body {
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
-        Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+      font-family:
+        -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+        Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
     }
     body {
       background-color: black;
@@ -200,7 +195,8 @@ const introAndItems: Props["items"] = [
             min-height: calc(100% - 2 * var(--vertical-padding));
             display: grid;
             background-color: hsla(337, 84%, 48%, 1);
-            background-image: radial-gradient(
+            background-image:
+              radial-gradient(
                 circle at 97% 33%,
                 hsla(326, 96%, 44%, 1) 2%,
                 transparent 85%
